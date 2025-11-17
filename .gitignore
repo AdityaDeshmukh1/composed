@@ -16,6 +16,7 @@ venv/
 *.egg
 
 # Project data
+data/annotated/
 data/input/
 data/output/
 data/frames/
