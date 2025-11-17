@@ -1,0 +1,34 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.env/
+
+# OS files
+.DS_Store
+
+# Byte-compiled
+*.egg-info/
+*.egg
+
+# Project data
+data/input/
+data/output/
+data/frames/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# FFmpeg temp files
+*.tmp
