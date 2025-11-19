@@ -33,3 +33,6 @@ data/frames/
 
 # FFmpeg temp files
 *.tmp
+
+# Models
+yolov8n.pt

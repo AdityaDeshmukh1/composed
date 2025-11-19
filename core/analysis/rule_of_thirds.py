@@ -8,6 +8,7 @@ import mediapipe as mp
 # ------------------------------------------------------------
 mp_pose = mp.solutions.pose
 
+
 def detect_subject_with_mediapipe(img):
     """
     Detects human pose landmarks and returns the nose position
@@ -17,9 +18,7 @@ def detect_subject_with_mediapipe(img):
         (x, y) or None if no person is detected.
     """
     with mp_pose.Pose(
-        static_image_mode=True,
-        enable_segmentation=False,
-        min_detection_confidence=0.5
+        static_image_mode=True, enable_segmentation=False, min_detection_confidence=0.5
     ) as pose:
 
         results = pose.process(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
@@ -60,7 +59,6 @@ def analyze_rule_of_thirds(frame_path: str) -> dict:
     # ------------------------------------------------------------
     # 1. Try Mediapipe Subject Detection
     # ------------------------------------------------------------
-    print("MediaPipe Detection in Progress!!!")
     subject = detect_subject_with_mediapipe(img)
 
     # ------------------------------------------------------------
@@ -86,10 +84,7 @@ def analyze_rule_of_thirds(frame_path: str) -> dict:
     # ------------------------------------------------------------
     # 4. Compute distance to nearest intersection
     # ------------------------------------------------------------
-    distances = [
-        np.hypot(subject_x - ix, subject_y - iy)
-        for ix, iy in intersections
-    ]
+    distances = [np.hypot(subject_x - ix, subject_y - iy) for ix, iy in intersections]
 
     d_min = min(distances)
 
@@ -119,7 +114,7 @@ def analyze_rule_of_thirds(frame_path: str) -> dict:
         "rule_of_thirds_score": score,
         "width": w,
         "height": h,
-        "subject_source": "mediapipe" if subject else "saliency"
+        "subject_source": "mediapipe" if subject else "saliency",
     }
 
     return result
