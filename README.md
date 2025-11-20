@@ -23,3 +23,4 @@ A film composition analysis tool using OpenCV and heuristics.
 # References
 
 https://web.cecs.pdx.edu/~fliu/papers/ism2011.pdf
+https://www.geeksforgeeks.org/python/line-detection-python-opencv-houghline-method/
